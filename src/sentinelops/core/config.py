@@ -19,5 +19,11 @@ class Settings(BaseSettings):
     database_url: str = Field(
         description="Postgres DSN, e.g. postgresql+psycopg://user:pass@host/db"
     )
+    jwt_secret: str = Field(
+        description="HS256 signing secret; must be >= 32 bytes and not a placeholder"
+    )
+    jwt_issuer: str = "sentinelops-demo"
+    jwt_audience: str = "sentinelops-api"
+    enable_demo_token_issuer: bool = False
     log_level: str = "INFO"
     otel_sdk_disabled: bool = True
