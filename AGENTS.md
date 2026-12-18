@@ -27,9 +27,9 @@ All of the above must pass before a change is done (see Definition of Done).
 
 - `src/sentinelops/` — application code (src layout). `tests/` mirrors it.
 - `data/raw_corpus/`, `evals/output/` — generated artifacts; never commit, never hand-edit.
-- `infra/` — docker-compose and SQL migrations. Migrations are append-only; never rewrite an applied migration.
-- `services/` (as they land): `legacy_erp/`, `mcp_server/`, `rag/`, `workflow/`, `api/`.
-  Dependency direction: `api → workflow → (rag, mcp client) → shared libs`. Never import another service's internals.
+- `infra/` — docker-compose and SQL migrations (append-only; never rewrite an applied migration).
+- `src/sentinelops/` — single package (ADR-0002): `core/`, `api/`, `auth/`, `workflow/`, `rag/`, `mcp_server/`, `legacy_erp/`.
+  Dependency direction: `api → workflow → (rag, mcp_server) → core`. Never import another module's internals across this boundary.
 - `frontend/` — Next.js app (planned). No secrets in client bundles; server-only env vars stay server-only.
 - Database is the single system of record for vectors, FTS, permissions (RLS), checkpoints, and audit logs. Do not add a second store without an ADR in `docs/`.
 
