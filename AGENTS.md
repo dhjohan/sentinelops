@@ -12,13 +12,16 @@ PostgreSQL (pgvector + tsvector + RLS) data plane.
 ## Commands (run from repo root)
 
 ```bash
-uv sync --locked        # install exactly what's in uv.lock (CI uses this)
-uv run pytest           # unit tests
-uv run ruff check .     # lint
-uv run ruff format .    # format (use --check in CI)
-uv run mypy             # strict type-check of src/
-uv run pip-audit        # dependency vulnerability audit
-pre-commit install      # one-time: local gitleaks + hygiene hooks
+uv sync --locked                              # install exactly what's in uv.lock (CI uses this)
+docker compose -f infra/docker-compose.yml up -d db   # start Postgres + pgvector (needs Docker)
+uv run alembic -c infra/alembic.ini upgrade head       # apply DB migrations
+uv run pytest -m "not integration"            # unit tests (fast, no external services)
+uv run pytest -m integration                  # integration tests (requires DATABASE_URL / running db)
+uv run ruff check .                           # lint
+uv run ruff format .                          # format (use --check in CI)
+uv run mypy                                   # strict type-check of src/
+uv run pip-audit                              # dependency vulnerability audit
+pre-commit install                            # one-time: local gitleaks + hygiene hooks
 ```
 
 All of the above must pass before a change is done (see Definition of Done).

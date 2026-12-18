@@ -24,13 +24,18 @@ missing POs, duplicate invoices — by combining:
 
 ## Development
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+. Docker is only needed to run the
+local database and integration tests.
 
 ```bash
-uv sync --locked        # install dependencies
-uv run pytest           # run tests
-uv run ruff check .     # lint
-uv run mypy             # type-check
+uv sync --locked                                            # install dependencies
+docker compose -f infra/docker-compose.yml up -d db         # start Postgres + pgvector
+uv run alembic -c infra/alembic.ini upgrade head            # apply migrations
+uv run uvicorn sentinelops.api.main:app --reload            # run the API
+uv run pytest -m "not integration"                          # unit tests
+uv run pytest -m integration                                # integration tests (needs running db)
+uv run ruff check .                                         # lint
+uv run mypy                                                 # type-check
 ```
 
 See [AGENTS.md](AGENTS.md) for the full command list and contribution rules.
