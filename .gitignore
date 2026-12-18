@@ -8,6 +8,7 @@ build/
 dist/
 .venv/
 venv/
+dist-packages/
 
 # ---- Testing / linting / type checking ----
 .pytest_cache/
@@ -15,11 +16,32 @@ venv/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+coverage/
+.nyc_output/
 
 # ---- Secrets / environment ----
 .env
 .env.*
 !.env.example
+.direnv/
+credentials.json
+service-account*.json
+
+# ---- Keys & certificates ----
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+
+# ---- Local agent / tool configs (may hold tokens) ----
+.claude/
+.cursor/
+.windsurf/
+.mcp.json
+claude_desktop_config.json
 
 # ---- Node / Next.js (frontend) ----
 node_modules/

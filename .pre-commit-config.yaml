@@ -1,0 +1,19 @@
+# Pre-commit hooks. Install once with: pre-commit install
+# CI remains the authoritative gate; this is a fast local fail-fast.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    # v8.30.1 (pinned to full commit SHA; verify releases before bumping)
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    # v6.0.0 (pinned to full commit SHA; verify releases before bumping)
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
