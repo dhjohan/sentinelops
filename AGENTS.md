@@ -50,7 +50,7 @@ All of the above must pass before a change is done (see Definition of Done).
 - Never commit to `main`. Branches: `feat/…`, `fix/…`, `chore/…`, `sec/…`, `docs/…`, `ci/…`.
 - One logical change per branch/PR. Run `git status` and `git diff` before staging; stage explicit paths, not `git add -A`.
 - Conventional Commits: `feat:`, `fix:`, `chore:`, `ci:`, `docs:`, `sec:` — one coherent change per commit.
-- CI runs on every PR: ruff (lint+format), mypy (strict), pytest (3.12/3.13), pip-audit, gitleaks, dependency-review. Green CI is required to merge.
+- CI runs on every PR: ruff (lint+format), mypy (strict), pytest (3.12/3.13), pip-audit + license audit, gitleaks. Green CI is required to merge.
 - Repo is public: keep PR descriptions and commit messages free of internal hostnames, IPs, and credentials.
 
 ## Definition of Done (every PR)
