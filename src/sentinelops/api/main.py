@@ -18,6 +18,8 @@ from .routes import health
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # pydantic-settings injects DATABASE_URL from the environment; mypy cannot model env defaults.
     settings = Settings()  # type: ignore[call-arg]
+    if not settings.jwt_secret:
+        raise ValueError("JWT_SECRET is required to run the API")
     validate_demo_issuer_settings(settings)
     configure_logging(settings.log_level)
     engine = create_engine(settings)
