@@ -1,8 +1,10 @@
 # SentinelOps
 
+[![ci](https://github.com/dhjohan/sentinelops/actions/workflows/ci.yml/badge.svg)](https://github.com/dhjohan/sentinelops/actions/workflows/ci.yml)
+
 > Enterprise AI exception-resolution platform for **3-Way PO-to-Invoice Reconciliation & Vendor Onboarding**.
 
-**Status:** 🚧 Under active development.
+**Status:** Early development — see the implementation roadmap in the project tracker.
 
 ## What is SentinelOps?
 
@@ -20,9 +22,20 @@ missing POs, duplicate invoices — by combining:
 - **A CI/CD evaluation harness** (golden-set scorecard gating RBAC leaks, routing
   accuracy, citation fidelity, and prompt-injection resistance).
 
-## Quickstart
+## Development
 
-*Coming soon — see `docs/discovery_brief.md` and the implementation plan.*
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+.
+
+```bash
+uv sync --locked        # install dependencies
+uv run pytest           # run tests
+uv run ruff check .     # lint
+uv run mypy             # type-check
+```
+
+See [AGENTS.md](AGENTS.md) for the full command list and contribution rules.
+Bug reports and feature requests: open a GitHub issue. Security vulnerabilities:
+see [SECURITY.md](SECURITY.md) — **never** report them in public issues.
 
 ## License
 
