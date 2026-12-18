@@ -14,7 +14,8 @@ pytestmark = pytest.mark.integration
     not os.getenv("DATABASE_URL"),
     reason="DATABASE_URL is not set; skipping integration test",
 )
-def test_ready_against_real_database() -> None:
+def test_ready_against_real_database(monkeypatch) -> None:
+    monkeypatch.setenv("JWT_SECRET", "x" * 32)
     app = create_app()
     with TestClient(app) as client:
         response = client.get("/healthz/ready")

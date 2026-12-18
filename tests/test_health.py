@@ -11,6 +11,7 @@ from sentinelops.api.main import create_app
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://u:p@localhost/db")
+    monkeypatch.setenv("JWT_SECRET", "x" * 32)
     app = create_app()
     with TestClient(app) as test_client:
         yield test_client
