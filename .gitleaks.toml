@@ -1,0 +1,12 @@
+# gitleaks configuration — extends the upstream default ruleset.
+# Docs: https://github.com/gitleaks/gitleaks/blob/master/README.md
+title = "sentinelops gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist placeholder values that contain no real secrets"
+paths = [
+    '''(^|/)\.env\.example$''',
+]
